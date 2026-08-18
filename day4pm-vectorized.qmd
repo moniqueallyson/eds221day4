@@ -1,0 +1,78 @@
+---
+title: "Vectorize"
+author: 
+    name: "Monique Hernandez"
+    affiliation: University of California, Santa Barbara
+date: "Augustt 18, 2026"
+format:
+  html:
+    toc: true
+execute:
+  message: false
+  warning: false
+---
+[click here for github link](https://github.com/moniqueallyson/eds221day4) 
+
+# Vectorization makes code easier to read
+
+# Consider x
+```{r}
+x <- c(0, 5, 10, 15)
+```
+
+# How would we double the values in x using a loop?
+# how would we double the values in x using a loop? We want # [1]  2 4  6 8
+
+```{r}
+y <- double(length(x))
+for (i in x) {
+  y <- 2 * x # Do stuff in here
+}
+print(y)
+```
+# Reminder: double(), integer(), logical(), and Character()
+
+# Iterating over vector one at a time sucks
+
+```{r}
+y <- double(length(x))
+for (i in 1:length(x)) {
+  y[i] <- 2 * x[i]
+}
+y
+```
+
+# Rather than iterating, we vectorize
+
+```{r}
+y <- x * 2
+```
+# We can work on vectors in parallel
+
+```{r}
+a <- 10:14
+a
+b <- 20:24
+b
+```
+
+# Vectorize addition
+
+```{r}
+a + b
+print(a+b)
+```
+
+# Notes
+ +, *, and other arithmetic are vectorized _operators_
+
+# Many functions are also vectorized
+
+```{r}
+squares <- c(1, 4, 9, 25)
+sqrt(squares)
+```
+
+# Vectorized functions go vector -> vector 
+# **Aggregating** functions go vector -> 1 value 
+# Examples such as: mean(x), sum(), median(), max(), sd(x), length(x)
