@@ -1,5 +1,5 @@
 ---
-title: "Moorea Coral"
+title: "Initialize Reef"
 author: 
     name: "Monique Hernandez"
     affiliation: University of California, Santa Barbara
