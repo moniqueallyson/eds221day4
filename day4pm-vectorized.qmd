@@ -4,14 +4,18 @@ author:
     name: "Monique Hernandez"
     affiliation: University of California, Santa Barbara
 date: "Augustt 13, 2026"
+toc: true
 format:
   html:
-    theme: "pulse"
-    toc: true
+    theme: "cosmos"
+    other-links:
+      - text: MEDS EDS 221 Day 4
+        href: https://eds-221-programming-m26.github.io/course-materials/day4.html
 execute:
   message: false
   warning: false
 ---
+
 [click here for github link](https://github.com/moniqueallyson/eds221day4) 
 
 ::: {.callout-tip}
