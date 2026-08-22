@@ -3,9 +3,10 @@ title: "Initialize Reef"
 author: 
     name: "Monique Hernandez"
     affiliation: University of California, Santa Barbara
-date: "Augustt 18, 2026"
+date: "Augustt 13, 2026"
 format:
   html:
+    theme: cosmo
     toc: true
 execute:
   message: false
@@ -14,7 +15,7 @@ execute:
 
 [click here for github link](https://github.com/moniqueallyson/eds221day4) 
 
-# We define initialize reef without inputs
+## Define reef
 
 ```{r}
 initialize_reef <- function(){
@@ -27,12 +28,12 @@ initialize_reef() # invokes the function; get back outputs
 # Add a parameter
 initialize_reef <- function(reef_size) {
     reef <- matrix (0, nrow = reef_size, ncol = reef_size)
-  return(reef) # return vs print; return will give value but print nono
+  return(reef) # return vs print; return will give value vs print
 }
 initialize_reef(3) # one input here
 ```
 
-# Add a second parameter
+## Add a second parameter
 ```{r}
 initialize_reef <- function(reef_size, fill) {
     reef <- matrix (fill, nrow = reef_size, ncol = reef_size)
@@ -56,7 +57,7 @@ cell_to_row(1)
 cell_to_row(6)
 ```
 
-# Add a parameter to cell_to_row
+## Add a parameter to cell_to_row
 ```{r}
 cell_to_row <- function(cell_label, reef_size) {
   row <- (cell_label - 1) %/% reef_size +1
@@ -89,9 +90,9 @@ coral_fate(roll= 2, mort_thr = 3, grow_thr = 7)
 coral_fate(12, mort_thr = 5, grow_thr = 12)
 ```
 
-
-# If I leave an argument out, coral_fate() can't handle it
-# How do we set default values
+::: {.callout-note}
+If I leave an argument out, coral_fate() can't handle it. How do we set default values?
+:::
 
 ```{r}
 coral_fate <- function(roll, mort_thr = 3, grow_thr = 6) {

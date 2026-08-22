@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Monique Hernandez">
-<meta name="dcterms.date" content="2026-08-18">
+<meta name="dcterms.date" content="2026-08-13">
 
-<title>Moorea Coral</title>
+<title>Initialize Reef</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -73,7 +73,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="day4am-function-basics_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="day4am-function-basics_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="day4am-function-basics_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="day4am-function-basics_files/libs/bootstrap/bootstrap-138a6193a3bd40baf1e627da441a4734.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="day4am-function-basics_files/libs/bootstrap/bootstrap-8ffd5f67044e5306d9846f29df41dda5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
 
 </head>
@@ -86,11 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#we-define-initialize-reef-without-inputs" id="toc-we-define-initialize-reef-without-inputs" class="nav-link active" data-scroll-target="#we-define-initialize-reef-without-inputs">We define initialize reef without inputs</a></li>
+  <li><a href="#define-reef" id="toc-define-reef" class="nav-link active" data-scroll-target="#define-reef">Define reef</a></li>
   <li><a href="#add-a-second-parameter" id="toc-add-a-second-parameter" class="nav-link" data-scroll-target="#add-a-second-parameter">Add a second parameter</a></li>
   <li><a href="#add-a-parameter-to-cell_to_row" id="toc-add-a-parameter-to-cell_to_row" class="nav-link" data-scroll-target="#add-a-parameter-to-cell_to_row">Add a parameter to cell_to_row</a></li>
-  <li><a href="#if-i-leave-an-argument-out-coral_fate-cant-handle-it" id="toc-if-i-leave-an-argument-out-coral_fate-cant-handle-it" class="nav-link" data-scroll-target="#if-i-leave-an-argument-out-coral_fate-cant-handle-it">If I leave an argument out, coral_fate() can’t handle it</a></li>
-  <li><a href="#how-do-we-set-default-values" id="toc-how-do-we-set-default-values" class="nav-link" data-scroll-target="#how-do-we-set-default-values">How do we set default values</a></li>
   </ul>
 </nav>
 </div>
@@ -98,7 +96,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Moorea Coral</h1>
+<h1 class="title">Initialize Reef</h1>
 </div>
 
 
@@ -122,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">August 18, 2026</p>
+      <p class="date">August 13, 2026</p>
     </div>
   </div>
   
@@ -135,8 +133,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><a href="https://github.com/moniqueallyson/eds221day4">click here for github link</a></p>
-<section id="we-define-initialize-reef-without-inputs" class="level1">
-<h1>We define initialize reef without inputs</h1>
+<section id="define-reef" class="level2">
+<h2 class="anchored" data-anchor-id="define-reef">Define reef</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>initialize_reef <span class="ot">&lt;-</span> <span class="cf">function</span>(){</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  reef <span class="ot">&lt;-</span> <span class="fu">matrix</span> (<span class="dv">0</span>, <span class="at">nrow =</span> <span class="dv">5</span>, <span class="at">ncol =</span> <span class="dv">5</span>) <span class="co"># body of function {}</span></span>
@@ -155,7 +153,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add a parameter</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>initialize_reef <span class="ot">&lt;-</span> <span class="cf">function</span>(reef_size) {</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    reef <span class="ot">&lt;-</span> <span class="fu">matrix</span> (<span class="dv">0</span>, <span class="at">nrow =</span> reef_size, <span class="at">ncol =</span> reef_size)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(reef) <span class="co"># return vs print; return will give value but print nono</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(reef) <span class="co"># return vs print; return will give value vs print</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">initialize_reef</span>(<span class="dv">3</span>) <span class="co"># one input here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -166,8 +164,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="add-a-second-parameter" class="level1">
-<h1>Add a second parameter</h1>
+<section id="add-a-second-parameter" class="level2">
+<h2 class="anchored" data-anchor-id="add-a-second-parameter">Add a second parameter</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>initialize_reef <span class="ot">&lt;-</span> <span class="cf">function</span>(reef_size, fill) {</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    reef <span class="ot">&lt;-</span> <span class="fu">matrix</span> (fill, <span class="at">nrow =</span> reef_size, <span class="at">ncol =</span> reef_size)</span>
@@ -206,8 +204,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="add-a-parameter-to-cell_to_row" class="level1">
-<h1>Add a parameter to cell_to_row</h1>
+<section id="add-a-parameter-to-cell_to_row" class="level2">
+<h2 class="anchored" data-anchor-id="add-a-parameter-to-cell_to_row">Add a parameter to cell_to_row</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>cell_to_row <span class="ot">&lt;-</span> <span class="cf">function</span>(cell_label, reef_size) {</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  row <span class="ot">&lt;-</span> (cell_label <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">%/%</span> reef_size <span class="sc">+</span><span class="dv">1</span></span>
@@ -270,12 +268,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] "growth :)"</code></pre>
 </div>
 </div>
-</section>
-<section id="if-i-leave-an-argument-out-coral_fate-cant-handle-it" class="level1">
-<h1>If I leave an argument out, coral_fate() can’t handle it</h1>
-</section>
-<section id="how-do-we-set-default-values" class="level1">
-<h1>How do we set default values</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If I leave an argument out, coral_fate() can’t handle it. How do we set default values?</p>
+</div>
+</div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>coral_fate <span class="ot">&lt;-</span> <span class="cf">function</span>(roll, <span class="at">mort_thr =</span> <span class="dv">3</span>, <span class="at">grow_thr =</span> <span class="dv">6</span>) {</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(grow_thr)</span>
