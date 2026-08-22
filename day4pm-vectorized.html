@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Monique Hernandez">
-<meta name="dcterms.date" content="2026-08-18">
+<meta name="dcterms.date" content="2026-08-13">
 
-<title>Vectorize</title>
+<title>Vectorization</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -73,7 +73,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="day4pm-vectorized_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="day4pm-vectorized_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="day4pm-vectorized_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="day4pm-vectorized_files/libs/bootstrap/bootstrap-138a6193a3bd40baf1e627da441a4734.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="day4pm-vectorized_files/libs/bootstrap/bootstrap-2bbce3ffada4819d272647e5b3bc4c66.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
 
 </head>
@@ -86,20 +86,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#vectorization-makes-code-easier-to-read" id="toc-vectorization-makes-code-easier-to-read" class="nav-link active" data-scroll-target="#vectorization-makes-code-easier-to-read">Vectorization makes code easier to read</a></li>
-  <li><a href="#consider-x" id="toc-consider-x" class="nav-link" data-scroll-target="#consider-x">Consider x</a></li>
-  <li><a href="#how-would-we-double-the-values-in-x-using-a-loop" id="toc-how-would-we-double-the-values-in-x-using-a-loop" class="nav-link" data-scroll-target="#how-would-we-double-the-values-in-x-using-a-loop">How would we double the values in x using a loop?</a></li>
-  <li><a href="#how-would-we-double-the-values-in-x-using-a-loop-we-want-1-2-4-6-8" id="toc-how-would-we-double-the-values-in-x-using-a-loop-we-want-1-2-4-6-8" class="nav-link" data-scroll-target="#how-would-we-double-the-values-in-x-using-a-loop-we-want-1-2-4-6-8">how would we double the values in x using a loop? We want # [1] 2 4 6 8</a></li>
-  <li><a href="#reminder-double-integer-logical-and-character" id="toc-reminder-double-integer-logical-and-character" class="nav-link" data-scroll-target="#reminder-double-integer-logical-and-character">Reminder: double(), integer(), logical(), and Character()</a></li>
-  <li><a href="#iterating-over-vector-one-at-a-time-sucks" id="toc-iterating-over-vector-one-at-a-time-sucks" class="nav-link" data-scroll-target="#iterating-over-vector-one-at-a-time-sucks">Iterating over vector one at a time sucks</a></li>
-  <li><a href="#rather-than-iterating-we-vectorize" id="toc-rather-than-iterating-we-vectorize" class="nav-link" data-scroll-target="#rather-than-iterating-we-vectorize">Rather than iterating, we vectorize</a></li>
-  <li><a href="#we-can-work-on-vectors-in-parallel" id="toc-we-can-work-on-vectors-in-parallel" class="nav-link" data-scroll-target="#we-can-work-on-vectors-in-parallel">We can work on vectors in parallel</a></li>
+  <li><a href="#assig-multiple-variables-to-x" id="toc-assig-multiple-variables-to-x" class="nav-link active" data-scroll-target="#assig-multiple-variables-to-x">Assig multiple variables to x</a></li>
+  <li><a href="#multiplying-variables" id="toc-multiplying-variables" class="nav-link" data-scroll-target="#multiplying-variables">Multiplying variables</a></li>
+  <li><a href="#iterating-slowky" id="toc-iterating-slowky" class="nav-link" data-scroll-target="#iterating-slowky">Iterating slowky</a></li>
+  <li><a href="#vectorize-over-iterate" id="toc-vectorize-over-iterate" class="nav-link" data-scroll-target="#vectorize-over-iterate">Vectorize over iterate</a>
+  <ul class="collapse">
+  <li><a href="#vectors-in-parallel" id="toc-vectors-in-parallel" class="nav-link" data-scroll-target="#vectors-in-parallel">Vectors in parallel</a></li>
   <li><a href="#vectorize-addition" id="toc-vectorize-addition" class="nav-link" data-scroll-target="#vectorize-addition">Vectorize addition</a></li>
-  <li><a href="#and-other-arithmetic-are-vectorized-operators" id="toc-and-other-arithmetic-are-vectorized-operators" class="nav-link" data-scroll-target="#and-other-arithmetic-are-vectorized-operators">+, *, and other arithmetic are vectorized <em>operators</em></a></li>
+  </ul></li>
   <li><a href="#many-functions-are-also-vectorized" id="toc-many-functions-are-also-vectorized" class="nav-link" data-scroll-target="#many-functions-are-also-vectorized">Many functions are also vectorized</a></li>
-  <li><a href="#vectorized-functions-go-vector---vector" id="toc-vectorized-functions-go-vector---vector" class="nav-link" data-scroll-target="#vectorized-functions-go-vector---vector">Vectorized functions go vector -&gt; vector</a></li>
-  <li><a href="#aggregating-functions-go-vector---1-value" id="toc-aggregating-functions-go-vector---1-value" class="nav-link" data-scroll-target="#aggregating-functions-go-vector---1-value"><strong>Aggregating</strong> functions go vector -&gt; 1 value</a></li>
-  <li><a href="#examples-such-as-meanx-sum-median-max-sdx-lengthx" id="toc-examples-such-as-meanx-sum-median-max-sdx-lengthx" class="nav-link" data-scroll-target="#examples-such-as-meanx-sum-median-max-sdx-lengthx">Examples such as: mean(x), sum(), median(), max(), sd(x), length(x)</a></li>
   </ul>
 </nav>
 </div>
@@ -107,7 +102,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Vectorize</h1>
+<h1 class="title">Vectorization</h1>
 </div>
 
 
@@ -131,7 +126,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">August 18, 2026</p>
+      <p class="date">August 13, 2026</p>
     </div>
   </div>
   
@@ -144,20 +139,41 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><a href="https://github.com/moniqueallyson/eds221day4">click here for github link</a></p>
-<section id="vectorization-makes-code-easier-to-read" class="level1">
-<h1>Vectorization makes code easier to read</h1>
-</section>
-<section id="consider-x" class="level1">
-<h1>Consider x</h1>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Vectorization makes code easier to read!</p>
+</div>
+</div>
+<section id="assig-multiple-variables-to-x" class="level2">
+<h2 class="anchored" data-anchor-id="assig-multiple-variables-to-x">Assig multiple variables to x</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Caution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>How would we double the values in x using a loop?</p>
+<p>How would we double the values in x using a loop? We want # [1] 2 4 6 8</p>
+</div>
+</div>
 </section>
-<section id="how-would-we-double-the-values-in-x-using-a-loop" class="level1">
-<h1>How would we double the values in x using a loop?</h1>
-</section>
-<section id="how-would-we-double-the-values-in-x-using-a-loop-we-want-1-2-4-6-8" class="level1">
-<h1>how would we double the values in x using a loop? We want # [1] 2 4 6 8</h1>
+<section id="multiplying-variables" class="level2">
+<h2 class="anchored" data-anchor-id="multiplying-variables">Multiplying variables</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">double</span>(<span class="fu">length</span>(x))</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> x) {</span>
@@ -168,12 +184,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1]  0 10 20 30</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Reminder: double(), integer(), logical(), and Character()</p>
+</div>
+</div>
 </section>
-<section id="reminder-double-integer-logical-and-character" class="level1">
-<h1>Reminder: double(), integer(), logical(), and Character()</h1>
-</section>
-<section id="iterating-over-vector-one-at-a-time-sucks" class="level1">
-<h1>Iterating over vector one at a time sucks</h1>
+<section id="iterating-slowky" class="level2">
+<h2 class="anchored" data-anchor-id="iterating-slowky">Iterating slowky</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">double</span>(<span class="fu">length</span>(x))</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(x)) {</span>
@@ -185,14 +211,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="rather-than-iterating-we-vectorize" class="level1">
-<h1>Rather than iterating, we vectorize</h1>
+<section id="vectorize-over-iterate" class="level1">
+<h1>Vectorize over iterate</h1>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> x <span class="sc">*</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
-<section id="we-can-work-on-vectors-in-parallel" class="level1">
-<h1>We can work on vectors in parallel</h1>
+<section id="vectors-in-parallel" class="level2">
+<h2 class="anchored" data-anchor-id="vectors-in-parallel">Vectors in parallel</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">:</span><span class="dv">14</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>a</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -206,8 +231,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="vectorize-addition" class="level1">
-<h1>Vectorize addition</h1>
+<section id="vectorize-addition" class="level2">
+<h2 class="anchored" data-anchor-id="vectorize-addition">Vectorize addition</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>a <span class="sc">+</span> b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -218,9 +243,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] 30 32 34 36 38</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>+, *, and other arithmetic are vectorized <em>operators</em></p>
+</div>
+</div>
 </section>
-<section id="and-other-arithmetic-are-vectorized-operators" class="level1">
-<h1>+, *, and other arithmetic are vectorized <em>operators</em></h1>
 </section>
 <section id="many-functions-are-also-vectorized" class="level1">
 <h1>Many functions are also vectorized</h1>
@@ -231,15 +267,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] 1 2 3 5</code></pre>
 </div>
 </div>
-</section>
-<section id="vectorized-functions-go-vector---vector" class="level1">
-<h1>Vectorized functions go vector -&gt; vector</h1>
-</section>
-<section id="aggregating-functions-go-vector---1-value" class="level1">
-<h1><strong>Aggregating</strong> functions go vector -&gt; 1 value</h1>
-</section>
-<section id="examples-such-as-meanx-sum-median-max-sdx-lengthx" class="level1">
-<h1>Examples such as: mean(x), sum(), median(), max(), sd(x), length(x)</h1>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Vectorized functions go vector -&gt; vector <strong>Aggregating</strong> functions go vector -&gt; 1 value Examples such as: mean(x), sum(), median(), max(), sd(x), length(x)</p>
+</div>
+</div>
 </section>
 
 </main>

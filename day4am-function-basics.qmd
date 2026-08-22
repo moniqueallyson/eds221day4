@@ -6,7 +6,7 @@ author:
 date: "Augustt 13, 2026"
 format:
   html:
-    theme: cosmo
+    theme: "lux"
     toc: true
 execute:
   message: false
